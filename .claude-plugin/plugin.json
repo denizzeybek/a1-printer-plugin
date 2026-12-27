@@ -1,0 +1,13 @@
+{
+  "name": "printer",
+  "displayName": "A1 Printer",
+  "version": "0.1.0",
+  "description": "Bambu Lab A1 için baskı amacına göre ayar seçer, dilimler ve sonucu günlüğe yazar.",
+  "author": {
+    "name": "Deniz Zeybek",
+    "url": "https://github.com/denizzeybek"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/denizzeybek/a1-printer-plugin",
+  "repository": "https://github.com/denizzeybek/a1-printer-plugin"
+}

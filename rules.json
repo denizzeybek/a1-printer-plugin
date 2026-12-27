@@ -1,0 +1,18 @@
+{
+  "defaultFilament": "pla",
+  "machine": "Bambu Lab A1 0.4 nozzle",
+  "filaments": {
+    "pla":  { "preset": "Generic PLA @BBL A1",  "aliases": ["pla", "pla+"], "softensAtC": 57 },
+    "petg": { "preset": "Generic PETG @BBL A1", "aliases": ["petg"], "softensAtC": 78, "warnings": ["PETG nem çeker: makarayı kuru tut, ip yaparsa kurut."] },
+    "tpu":  { "preset": "Generic TPU @BBL A1",  "aliases": ["tpu"], "softensAtC": 80, "flexible": true, "warnings": ["Yumuşak TPU'yu AMS lite'tan değil, dış makaradan besle."] },
+    "asa":  { "preset": "Generic ASA @BBL A1",  "aliases": ["asa"], "softensAtC": 98, "warnings": ["A1 açık kasa: ASA köşeden kalkabilir veya çatlayabilir. Küçük parça dışında baskı hizmeti daha güvenli.", "ASA dumanı zararlı: iyi havalandır, aynı odada durma."] }
+  },
+  "types": {
+    "figure": { "label": "Figür / süs", "process": "0.16mm Optimal @BBL A1", "overrides": { "enable_support": "1", "support_type": "tree(auto)" } },
+    "home":   { "label": "Ev eşyası", "process": "0.20mm Standard @BBL A1", "overrides": { "wall_loops": "3" } },
+    "strong": { "label": "Sağlam parça", "process": "0.20mm Strength @BBL A1", "overrides": {}, "rigid": true },
+    "car":    { "label": "Araba parçası", "process": "0.20mm Strength @BBL A1", "overrides": {}, "rigid": true, "minSoftensAtC": 90, "recommend": "asa",
+                "notes": ["Önce --type draft ve PLA ile ölçü provası bas.", "Parça yolu, düğmeleri ve hava yastığını kapatmamalı."] },
+    "draft":  { "label": "Ölçü provası", "process": "0.24mm Draft @BBL A1", "overrides": {} }
+  }
+}

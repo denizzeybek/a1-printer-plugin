@@ -1,0 +1,6 @@
+{
+  "name": "a1-printer",
+  "description": "A1 baskı plugin'i",
+  "owner": { "name": "Deniz Zeybek" },
+  "plugins": [{ "name": "printer", "source": "./", "description": "Bambu Lab A1 baskı asistanı" }]
+}
