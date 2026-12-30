@@ -6,7 +6,7 @@ Bambu Lab A1 için Claude Code plugin'i. Ne basacağını yaz, uygun ayarları s
 /printer:print petg banyo için duvar rafı
 ```
 
-> **Durum: v0.1, erken sürüm.** Ayar seçimi resmi A1 profilleriyle test edildi. Gerçek Bambu Studio ile dilimleme ve gerçek yazıcıda baskı henüz denenmedi. Basmadan önce dosyayı Bambu Studio'da mutlaka kontrol et.
+> **Durum: v0.2, erken sürüm.** Ayar seçimi resmi A1 profilleriyle test edildi. Gerçek Bambu Studio ile dilimleme ve gerçek yazıcıda baskı henüz denenmedi. Basmadan önce dosyayı Bambu Studio'da mutlaka kontrol et.
 
 ## Mac'e kurulum
 
@@ -55,6 +55,8 @@ node a1-printer-plugin/scripts/printer.mjs doctor
 Model dosyasını (STL, 3MF, OBJ) mesaja yolunu yazarak ver, yazmazsan Claude sorar. Sonuç, modelin yanına `model_tür_filament.3mf` olarak kaydedilir.
 
 Sonra dosyayı Bambu Studio'da aç, parçanın duruşunu ve desteği kontrol et, baskıyı başlat. **Plugin yazıcıya bağlanmaz ve baskı başlatmaz.**
+
+**PETG'li destek önerisi:** PLA ile ev eşyası basarken destek gerekiyorsa ve alt yüzey düzse, Claude desteğin modele değen katmanlarını PETG yapmak isteyip istemediğini sorar. Kendiliğinden uygulamaz. Evet dersen Bambu Studio'da yapacağın adımları verir, çünkü plugin tek filamentle dilimler. Figürlerde ve sağlam parçalarda sormaz: figürde süre çok uzayabilir, sağlam parçada katmanlar zayıflayabilir.
 
 Baskı bitince sonucu Claude'a söyle ("köşesi kalktı" gibi). Günlüğe yazar, sonraki benzer baskıda dikkate alır.
 

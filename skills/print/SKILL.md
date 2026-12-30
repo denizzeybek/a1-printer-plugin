@@ -34,13 +34,18 @@ Script: `node "${CLAUDE_PLUGIN_ROOT}/scripts/printer.mjs" <komut>`. Kullanıcın
 - Vermediyse dosyayı sor. `bambu-studio-ai` skill'i kuruluysa onunla model aramayı veya ölçülü parça tasarlamayı da öner.
 - MakerWorld'den gelen, ayarı ve renkleri hazır bir 3MF ise bu script'i kullanma: hazır ayarı ezer. Bambu Studio'da açılmasını öner.
 
-## 5. Dilimle
+## 5. Destek önerisi
+Havada kalan yer varsa `plan`ı `--support` ile yeniden çalıştır. `suggestions` boşsa bu adımı geç. Doluysa ve modelin `onlyIf` koşuluna uyduğunu biliyorsan dilimlemeden önce `ask` sorusunu bir kez sor, `needs` ve `risk`i de söyle. Yüzeyin düz olup olmadığını bilmiyorsan önce onu sor.
+- Kendiliğinden uygulama. Hayır derse veya yanıt vermezse normal destekle devam et, tekrar sorma.
+- Evet derse script yine tek filamentle dilimler. Teslimde `steps`i sırayla ver, kullanıcı bunları Bambu Studio'da kendisi yapar. PETG ayarlanmış gibi konuşma, verdiğin süre ve gramın PETG'siz olduğunu söyle.
+
+## 6. Dilimle
 `slice --model "<yol>" --type <tür> [--filament <ad>]`. Havada kalan yer varsa `--support` ekle. Kullanıcı 3. adımdaki uyarıyı açıkça kabul ettiyse `--confirmed` ekle, kendiliğinden ekleme.
 
 Ayarları elle yazma, profil uydurma. Script hata verirse hatayı aktar.
 
-## 6. Teslim et
+## 7. Teslim et
 Dosyayı, süreyi, gramı, değişen ayarları ve uyarıları söyle. Kullanıcı dosyayı Bambu Studio'da açıp parçanın duruşunu, ilk katmanı ve desteği kontrol etsin, baskıyı kendisi başlatsın. Baskıyı sen başlatma, yazıcıya bağlanma.
 
-## 7. Günlük
+## 8. Günlük
 Kullanıcı sonucu bildirince `log --type <tür> --filament <ad> --result ok|fail --note "<kısa not>"` çalıştır.

@@ -35,10 +35,12 @@ export function makePlan({ filament, type, support = false }) {
   }
   const overrides = { ...t.overrides }
   if (support) Object.assign(overrides, { enable_support: '1', support_type: 'tree(auto)' })
+  // Yalnızca öneri: hiçbir ayarı değiştirmez, kullanıcıya sorulur.
+  const suggestions = support ? rules.supportTips.filter(s => s.filaments.includes(key) && s.types.includes(type)) : []
   return {
     type, label: t.label, filament: key, filamentDefaulted: !filament,
     presets: { machine: rules.machine, process: t.process, filament: f.preset },
-    overrides, warnings, notes: t.notes ?? [], needsConfirmation,
+    overrides, warnings, notes: t.notes ?? [], suggestions, needsConfirmation,
     recommendedFilament: needsConfirmation && t.recommend ? t.recommend : null,
   }
 }

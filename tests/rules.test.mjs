@@ -25,3 +25,15 @@ test('support kuralları bozmadan eklenir', () => {
   assert.equal(makePlan({ type: 'home', support: true }).overrides.enable_support, '1')
   assert.equal(rules.types.home.overrides.enable_support, undefined)
 })
+test('PETG destek önerisi yalnızca PLA + ev eşyası + destekte çıkar', () => {
+  const ids = o => makePlan(o).suggestions.map(s => s.id)
+  assert.deepEqual(ids({ type: 'home', support: true }), ['petg-interface'])
+  assert.deepEqual(ids({ type: 'home' }), [])
+  assert.deepEqual(ids({ type: 'home', filament: 'petg', support: true }), [])
+  for (const type of ['figure', 'strong', 'car', 'draft']) assert.deepEqual(ids({ type, support: true }), [])
+})
+test('öneri ayarları ve onayı değiştirmez', () => {
+  const p = makePlan({ type: 'home', support: true })
+  assert.deepEqual(p.overrides, { ...rules.types.home.overrides, enable_support: '1', support_type: 'tree(auto)' })
+  assert.equal(p.needsConfirmation, false)
+})

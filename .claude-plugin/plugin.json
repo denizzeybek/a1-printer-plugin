@@ -1,7 +1,7 @@
 {
   "name": "printer",
   "displayName": "A1 Printer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Bambu Lab A1 için baskı amacına göre ayar seçer, dilimler ve sonucu günlüğe yazar.",
   "author": {
     "name": "Deniz Zeybek",

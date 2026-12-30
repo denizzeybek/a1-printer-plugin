@@ -7,6 +7,23 @@
     "tpu":  { "preset": "Generic TPU @BBL A1",  "aliases": ["tpu"], "softensAtC": 80, "flexible": true, "warnings": ["Yumuşak TPU'yu AMS lite'tan değil, dış makaradan besle."] },
     "asa":  { "preset": "Generic ASA @BBL A1",  "aliases": ["asa"], "softensAtC": 98, "warnings": ["A1 açık kasa: ASA köşeden kalkabilir veya çatlayabilir. Küçük parça dışında baskı hizmeti daha güvenli.", "ASA dumanı zararlı: iyi havalandır, aynı odada durma."] }
   },
+  "supportTips": [
+    {
+      "id": "petg-interface",
+      "filaments": ["pla"],
+      "types": ["home"],
+      "ask": "Desteğin modele değen katmanları PETG basılsın mı? Destek kolay ayrılır, alt yüzey pürüzsüz çıkar.",
+      "onlyIf": "Desteklenen alt yüzey düz, tablaya paralel ve görünecek bir yerdeyse. Kıvrımlı yüzeyde neredeyse her katmanda filament değişir, süre katlanabilir.",
+      "needs": "AMS lite'ta kuru bir PETG makarası (bir yuva kaplar).",
+      "steps": [
+        "Support/raft base PLA kalsın, yalnızca Support/raft interface için PETG seç.",
+        "Top Z distance: 0. Top interface layers: 2-3. Top interface spacing: 0.",
+        "Flushing volumes: PLA-PETG arası iki yönde 650-800 mm³. Flush into infill kapalı, prime tower açık.",
+        "Yeniden dilimle, süreyi PETG'siz haliyle karşılaştır. Çok arttıysa vazgeç."
+      ],
+      "risk": "Uçta kalan PETG, PLA katmanlarını zayıflatabilir. İlk denemeyi küçük bir parçada yap."
+    }
+  ],
   "types": {
     "figure": { "label": "Figür / süs", "process": "0.16mm Optimal @BBL A1", "overrides": { "enable_support": "1", "support_type": "tree(auto)" } },
     "home":   { "label": "Ev eşyası", "process": "0.20mm Standard @BBL A1", "overrides": { "wall_loops": "3" } },
